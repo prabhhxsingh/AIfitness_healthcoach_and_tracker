@@ -1,111 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard | AI Fitness Coach</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body class="dashboard-page">
-  <!-- ===== Navbar ===== -->
-  <header class="navbar">
-    <h1 class="logo">AI <span>Fitness</span> Coach</h1>
-    <nav>
-      <a href="{{ url_for('home') }}">🏠 Home</a>
-      <!-- 🔒 Hidden Progress Tracker Button -->
-      <a href="{{ url_for('progress_page') }}" class="btn-secret">📊</a>
-    </nav>
-  </header>
+{% block title %}Dashboard — AI Fitness Coach{% endblock %}
 
-  <!-- ===== Dashboard Main Section ===== -->
-  <main class="dashboard">
-    <div class="card">
-      <h2>Personal Info 🧾</h2>
-      <form action="/generate_plan" method="POST">
-        <input type="number" name="age" placeholder="Age" required>
+{% block body_class %}dashboard-page{% endblock %}
 
-        <select name="gender" required>
-          <option value="">Select Gender</option>
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
-
-        <input type="number" name="height" placeholder="Height (cm)" required>
-        <input type="number" name="weight" placeholder="Weight (kg)" required>
-
-        <select name="goal" required>
-          <option value="">Select Goal</option>
-          <option value="weight_loss">Weight Loss</option>
-          <option value="muscle_gain">Muscle Gain</option>
-          <option value="maintain">Maintain</option>
-        </select>
-
-        <button type="submit" class="btn btn-glow">Generate Plan</button>
-      </form>
+{% block content %}
+<section class="dashboard-hero">
+    <div class="dashboard-heading" data-aos="fade-up">
+        <p class="eyebrow">Welcome back, Athlete</p>
+        <h1>Your Personalized Fitness Command Center</h1>
+        <p>Track hydration, recovery, workouts, and nutrition with living, breathing data visualizations. Nova adjusts your focus daily.</p>
     </div>
-  </main>
+    <div class="dashboard-insights" data-aos="fade-left">
+        <div class="insight-card">
+            <span class="label">AI Tip of the Moment</span>
+            <div class="carousel" id="tipCarousel">
+                <p class="carousel-item active">Consistency beats intensity. Lock in a 10-minute micro workout if you’re short on time.</p>
+                <p class="carousel-item">Finish a glass of water before every meal today to bump hydration by 25%.</p>
+                <p class="carousel-item">Swap one processed snack for a whole food choice to stabilize energy and mood.</p>
+            </div>
+        </div>
+        <div class="insight-card">
+            <span class="label">Today’s Focus</span>
+            <div class="focus-row">
+                <span>Mobility Flow</span>
+                <span class="chip">12 min</span>
+            </div>
+            <div class="focus-row">
+                <span>Hydration Target</span>
+                <span class="chip">3.0 L</span>
+            </div>
+            <div class="focus-row">
+                <span>Sleep Goal</span>
+                <span class="chip">7.5 hrs</span>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <footer class="footer">
-    <p>Designed by Prabh | AI Fitness Coach © 2025</p>
-  </footer>
+<section class="stat-overview">
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="50">
+        <div class="stat-header">
+            <span>Hydration</span>
+            <span class="spark">💧</span>
+        </div>
+        <p class="stat-value">2.2<span>L</span></p>
+        <div class="progress-bar" data-progress="73">
+            <span class="progress-fill"></span>
+        </div>
+        <p class="stat-note">Push for 0.8L more to hit today’s target.</p>
+    </div>
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="stat-header">
+            <span>Sleep Quality</span>
+            <span class="spark">🌙</span>
+        </div>
+        <p class="stat-value">7.1<span>hrs</span></p>
+        <div class="progress-ring" data-progress="88">
+            <svg viewBox="0 0 160 160">
+                <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+                <circle class="ring-progress" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="ring-label">Deep Sleep 38%</div>
+        </div>
+        <p class="stat-note">Schedule lights-out at 10:30 PM for optimal recovery.</p>
+    </div>
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="150">
+        <div class="stat-header">
+            <span>Workouts</span>
+            <span class="spark">🔥</span>
+        </div>
+        <p class="stat-value">4<span>/5</span></p>
+        <div class="progress-bar" data-progress="80">
+            <span class="progress-fill"></span>
+        </div>
+        <p class="stat-note">Finish strong with a HIIT finisher or restorative yoga.</p>
+    </div>
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="stat-header">
+            <span>Calories</span>
+            <span class="spark">⚡</span>
+        </div>
+        <p class="stat-value">1,950<span>kcal</span></p>
+        <div class="progress-bar" data-progress="65">
+            <span class="progress-fill"></span>
+        </div>
+        <p class="stat-note">Evening meal targets lean protein + complex carbs.</p>
+    </div>
+</section>
 
-  <!-- ===== Smooth Page Transition ===== -->
-  <script>
-  document.body.classList.add('fade-in');
+<section class="plan-generator" id="plan-generator">
+    <div class="generator-card" data-aos="fade-up">
+        <h2>Generate Your Next-Level Plan</h2>
+        <p>Feed Nova your stats and intention for the week. You’ll get a calibrated diet, workout split, and AI tip instantly.</p>
+        <form action="{{ url_for('generate_plan') }}" method="POST" class="glass-form">
+            <div class="field-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="12" max="90" required>
+            </div>
+            <div class="field-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other / Prefer not</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" name="height" min="120" max="220" required>
+            </div>
+            <div class="field-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" min="35" max="220" required>
+            </div>
+            <div class="field-group">
+                <label for="goal">Goal Focus</label>
+                <select id="goal" name="goal" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="weight_loss">Weight Loss</option>
+                    <option value="muscle_gain">Muscle Gain</option>
+                    <option value="maintain">Maintain</option>
+                </select>
+            </div>
+            <button type="submit" class="primary-button full-width">Craft My Plan</button>
+        </form>
+    </div>
+    <aside class="generator-preview" data-aos="fade-left">
+        <div class="preview-panel">
+            <h3>What You’ll Receive</h3>
+            <ul>
+                <li><span>🎯</span> Macro-optimized meal plan with timing cues</li>
+                <li><span>🏋️</span> Structured workout split + demo links</li>
+                <li><span>💡</span> AI tip tailored to your goal</li>
+                <li><span>📈</span> Sticky sidebar summary for quick review</li>
+            </ul>
+            <div class="preview-chart">
+                <canvas id="macroChart"></canvas>
+            </div>
+        </div>
+    </aside>
+</section>
 
-  document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', e => {
-      const url = link.getAttribute('href');
-      if (!url.startsWith('#') && !url.startsWith('mailto')) {
-        e.preventDefault();
-        document.body.classList.add('fade-out');
-        setTimeout(() => {
-          window.location.href = url;
-        }, 500);
-      }
-    });
-  });
-  </script>
+<section class="immersive-extras">
+    <div class="parallax-card" data-parallax data-speed="0.2">
+        <h3>Motion-Driven UI</h3>
+        <p>Nova uses GSAP and AOS to ensure every interaction feels fluid and intentional.</p>
+    </div>
+    <div class="parallax-card" data-parallax data-speed="0.4">
+        <h3>Mood Reactive</h3>
+        <p>Theme toggle instantly shifts to a pearl-white interface with subtle shadows and daylight gradients.</p>
+    </div>
+    <div class="parallax-card" data-parallax data-speed="0.6">
+        <h3>Mobile Ready</h3>
+        <p>Frosted panels stack gracefully, maintaining glow, legibility, and functionality at any breakpoint.</p>
+    </div>
+</section>
+{% endblock %}
 
-  <style>
-  /* ===== Page Transition Animation ===== */
-  .fade-in {
-    animation: fadeInPage 1s ease forwards;
-  }
-
-  .fade-out {
-    animation: fadeOutPage 0.6s ease forwards;
-  }
-
-  @keyframes fadeInPage {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeOutPage {
-    from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(-20px); }
-  }
-
-  /* ===== Hidden Progress Tracker Button ===== */
-  .btn-secret {
-    font-size: 0.1px;  /* practically invisible */
-    color: transparent;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    margin-left: 8px;
-    opacity: 0.05; /* barely visible */
-    transition: opacity 0.3s, font-size 0.3s;
-  }
-
-  .btn-secret:hover {
-    opacity: 0.6; /* becomes slightly visible on hover */
-    color: #00ff88;
-    font-size: 14px;
-  }
-  </style>
-</body>
-</html>
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

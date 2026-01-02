@@ -2,10 +2,15 @@ from flask import Flask, render_template, request, jsonify
 from utils.diet_generator import generate_diet_plan
 from utils.workout_generator import get_workout_plan
 from utils.chatbot_api import ask_fitness_bot
-from utils.progress_tracker import save_progress, get_progress, get_today, get_weekly_data
+from utils.progress_tracker import save_progress, get_progress, get_today, get_weekly_data, _load_data
 import random
+from datetime import datetime
 
 app = Flask(__name__)
+
+@app.context_processor
+def inject_globals():
+    return {"current_year": datetime.utcnow().year}
 
 # 🏠 Home Page
 @app.route('/')
@@ -45,7 +50,6 @@ def generate_plan():
     ]
 
     tip = random.choice(tips)
-
     return render_template('diet.html', diet=diet, workout=workout, tip=tip)
 
 # 💬 Chatbot Endpoint
@@ -60,7 +64,15 @@ def chatbot():
 def progress_page():
     today = get_today()
     data = get_progress(today)
-    return render_template('progress.html', data=data, today=today)
+
+    # Load the last saved entry (if exists)
+    all_data = _load_data()
+    last_entry = None
+    if all_data:
+        last_date = sorted(all_data.keys())[-1]
+        last_entry = all_data[last_date]
+
+    return render_template('progress.html', data=data, today=today, last_entry=last_entry)
 
 # 💾 Save Daily Progress
 @app.route('/save_progress', methods=['POST'])
@@ -72,14 +84,18 @@ def save_progress_route():
     sleep = request.form.get('sleep', 0)
 
     save_progress(date, meals, workout_done, water, sleep)
-    return render_template('progress.html', data=get_progress(date), today=date)
+
+    all_data = _load_data()
+    last_date = sorted(all_data.keys())[-1]
+    last_entry = all_data[last_date]
+
+    return render_template('progress.html', data=get_progress(date), today=date, last_entry=last_entry, success=True)
 
 # 📈 Weekly Data (for Charts)
 @app.route('/weekly_data')
 def weekly_data():
     data = get_weekly_data()
     return jsonify(data)
-
 
 if __name__ == '__main__':
     app.run(debug=True)

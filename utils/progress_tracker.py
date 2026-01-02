@@ -1,8 +1,5 @@
 # utils/progress_tracker.py
-# __define-ocg__ Daily Progress Tracker Logic (Fixed JSON handling)
-
-import json
-import os
+import json, os
 from datetime import datetime, timedelta
 
 DATA_FILE = "progress_data.json"
@@ -10,43 +7,52 @@ DATA_FILE = "progress_data.json"
 def get_today():
     return datetime.now().strftime("%Y-%m-%d")
 
-def load_data():
-    """Load progress data from JSON file."""
+def _load_data():
     if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, "r") as f:
-            try:
+        try:
+            with open(DATA_FILE, "r") as f:
                 return json.load(f)
-            except json.JSONDecodeError:
-                return {}
+        except json.JSONDecodeError:
+            return {}
     return {}
 
-def save_data(data):
-    """Save progress data to JSON file."""
+def _save_data(data):
     with open(DATA_FILE, "w") as f:
         json.dump(data, f, indent=2)
 
 def save_progress(date, meals, workout_done, water, sleep):
-    """Save a single day of progress."""
-    data = load_data()
+    data = _load_data()
     data[date] = {
         "meals": meals,
         "workout_done": bool(workout_done),
         "water": float(water),
         "sleep": float(sleep)
     }
-    save_data(data)
+    _save_data(data)
 
 def get_progress(date):
-    """Get data for a specific date."""
-    data = load_data()
+    data = _load_data()
     return data.get(date, {"meals": "", "workout_done": False, "water": 0, "sleep": 0})
 
 def get_weekly_data():
-    """Return the last 7 days of data in JSON-friendly format."""
-    data = load_data()
+    data = _load_data()
+
+    # 💡 Add sample data if file empty
+    if not data:
+        today = datetime.now()
+        for i in range(7):
+            day = today - timedelta(days=i)
+            date = day.strftime("%Y-%m-%d")
+            data[date] = {
+                "workout_done": i % 2 == 0,
+                "water": round(2 + i * 0.2, 1),
+                "sleep": round(6.5 + (i % 3) * 0.5, 1),
+                "meals": "Oats, Eggs, Chicken, Salad"
+            }
+        _save_data(data)
+
     today = datetime.now()
     week = []
-
     for i in range(7):
         day = today - timedelta(days=i)
         date = day.strftime("%Y-%m-%d")
@@ -57,6 +63,4 @@ def get_weekly_data():
             "water": float(entry["water"]),
             "sleep": float(entry["sleep"])
         })
-
-    # Flask jsonify can now safely use this
     return list(reversed(week))

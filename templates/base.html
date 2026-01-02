@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Fitness Coach{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <div class="bg-layer">
+        <canvas id="particleCanvas"></canvas>
+        <div class="gradient-overlay"></div>
+    </div>
+
+    <div class="app-shell">
+        <header class="site-header" data-aos="fade-down">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-text">AI Fitness Coach</span>
+            </a>
+            <nav class="primary-nav">
+                <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                <a class="nav-link" href="{{ url_for('dashboard') }}">Beast Mode</a>
+                <a class="nav-link" href="{{ url_for('progress_page') }}">Progress</a>
+                <a class="nav-link" href="#ai-companion" data-scroll>AI Companion</a>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="toggle-icon moon">🌙</span>
+                    <span class="toggle-icon sun">☀️</span>
+                </button>
+                <button class="ghost-button" id="voiceGreetingBtn" aria-label="Play voice greeting">
+                    <span class="icon">🔊</span>
+                    <span class="label">Greet</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer" id="ai-companion">
+            <div class="footer-columns">
+                <div>
+                    <h3>AI Fitness Coach</h3>
+                    <p>Your always-on personal health companion with real-time guidance and motivation.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('progress_page') }}">Progress Tracker</a>
+                    <a href="{{ url_for('dashboard') }}#plan-generator" data-scroll-to="#plan-generator">Meal Builder</a>
+                </div>
+                <div>
+                    <h4>Stay Motivated</h4>
+                    <p id="dailyChallenge">Challenge yourself today: Crush a 5-minute mobility flow.</p>
+                    <button class="outline-button" id="newChallengeBtn">New Challenge</button>
+                </div>
+            </div>
+            <p class="footer-note">© {{ current_year }} AI Fitness Coach. Built for peak performance.</p>
+        </footer>
+    </div>
+
+    <button class="scroll-to-top" id="scrollTopBtn" aria-label="Scroll to top">
+        <span>⬆</span>
+    </button>
+
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">
+            <span class="bubble-glow"></span>
+            <span class="chat-icon">💬</span>
+        </button>
+        <dialog class="chat-panel" id="chatPanel" aria-hidden="true">
+            <header class="chat-header">
+                <div>
+                    <h4>Nova — AI Coach</h4>
+                    <p>Always-on support and accountability.</p>
+                </div>
+                <button class="ghost-button small" id="closeChat" aria-label="Close chat">✕</button>
+            </header>
+            <div class="chat-log" id="chatLog"></div>
+            <div class="chat-typing" id="chatTyping">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <form class="chat-input" id="chatForm" autocomplete="off">
+                <button type="button" class="ghost-button small" id="voiceInputBtn" aria-label="Voice Input">🎙</button>
+                <input type="text" name="message" id="chatMessage" placeholder="Ask about workouts, meals, or recovery…" required>
+                <button type="submit" class="primary-button">Send</button>
+            </form>
+        </dialog>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-XO3lBxPTsCkXbkqVKgf/mBlC9ZwTe74MkRUYw35vj0IadB1iKsFcfoTmyaKOA1NVuMcZV8K4D4ew3Efr2E1Vjg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha512-sd6hw2yffA9H9n1tFoZT3zh0ElBTtPlqvGjufH6G+jD/adJzi10BGSAdoo6gWQBaIj++ImQxGc1dQc5sKXc5/Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

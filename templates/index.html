@@ -1,100 +1,173 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Fitness Coach</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body class="home-page">
-  <!-- Neon Animated Background -->
-  <div class="neon-bg">
-    <div class="neon-circle circle1"></div>
-    <div class="neon-circle circle2"></div>
-    <div class="neon-circle circle3"></div>
-  </div>
+{% block title %}AI Fitness Coach — Next-Gen Health Companion{% endblock %}
 
-  <header class="navbar">
-    <h1 class="logo">AI <span>Fitness</span> Coach</h1>
-    <nav>
-      <a href="{{ url_for('home') }}">Home</a>
-      <a href="{{ url_for('dashboard') }}" class="btn btn-accent">Get Started</a>
-    </nav>
-  </header>
+{% block body_class %}home-page{% endblock %}
 
-  <main class="hero">
-    <div class="hero-animations">
-      <!-- Floating Dumbbell -->
-      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png" alt="Dumbbell" class="dumbbell">
-      
-      <!-- Heartbeat Line -->
-      <svg class="heartbeat" viewBox="0 0 500 100" preserveAspectRatio="none">
-        <polyline 
-          fill="none" 
-          stroke="#22d3ee" 
-          stroke-width="3"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          points="0,50 100,50 120,30 140,70 160,50 240,50 260,30 280,80 300,40 320,50 400,50 420,30 440,70 460,50 500,50">
-          <animate 
-            attributeName="stroke-dasharray" 
-            from="0, 1000" 
-            to="1000, 0" 
-            dur="2s" 
-            repeatCount="indefinite" />
-        </polyline>
-      </svg>
+{% block content %}
+<section class="hero-section" id="hero">
+    <div class="hero-content">
+        <h1 data-aos="fade-up" data-aos-delay="100">Unlock Your Peak Performance</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Personalized workouts, precision nutrition, and real-time motivation from your AI co-pilot. All in one immersive dashboard.</p>
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="300">
+            <a href="{{ url_for('dashboard') }}" class="primary-button large">Activate Beast Mode</a>
+            <button class="outline-button large" data-scroll-to="#experience">Explore Experience</button>
+        </div>
+        <div class="hero-glow" data-aos="zoom-in" data-aos-delay="400"></div>
     </div>
-
-    <div class="hero-text">
-      <h2>Train Smarter, Eat Better, Grow Stronger 💪</h2>
-      <p>Your personalized <b>AI-powered fitness journey</b> starts here.</p>
-      <a href="{{ url_for('dashboard') }}" class="btn btn-glow">Start Your Journey</a>
+    <div class="hero-visual" data-aos="zoom-in" data-aos-delay="200">
+        <div class="floating-card metrics-card">
+            <div class="metric">
+                <span class="metric-label">Recovery</span>
+                <span class="metric-value">92%</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Hydration</span>
+                <span class="metric-value">2.8L</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Streak</span>
+                <span class="metric-value">12 days</span>
+            </div>
+        </div>
+        <div class="floating-card rings-card">
+            <div class="ring" data-progress="78">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="52"></circle>
+                    <circle class="progress" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <span>Energy</span>
+            </div>
+            <div class="ring" data-progress="64">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="52"></circle>
+                    <circle class="progress" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <span>Strength</span>
+            </div>
+        </div>
     </div>
-  </main>
+</section>
 
-  <footer class="footer">
-    <p>© 2025 Prabh | Powered by Gemini AI</p>
-  </footer>
-  <script>
-document.body.classList.add('fade-in');
+<section class="experience-section" id="experience">
+    <header data-aos="fade-up">
+        <h2>Experience the AI Fitness Coaching Loop</h2>
+        <p>Every touchpoint designed with intentional glow, immersive motion, and actionable insights.</p>
+    </header>
+    <div class="experience-grid">
+        <article class="experience-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-icon">🧠</div>
+            <h3>Adaptive Intelligence</h3>
+            <p>Nova monitors your choices and adapts workouts, hydration prompts, and recovery tips in real-time.</p>
+        </article>
+        <article class="experience-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-icon">📊</div>
+            <h3>Dynamic Data Visualization</h3>
+            <p>Living dashboards with animated charts and progress rings make tracking your fitness journey engaging and intuitive.</p>
+        </article>
+        <article class="experience-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-icon">🎯</div>
+            <h3>Goals That Stick</h3>
+            <p>Daily challenges, streak tracking, and positive reinforcement keep you engaged and motivated.</p>
+        </article>
+        <article class="experience-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="card-icon">🔊</div>
+            <h3>Voice-Enabled Guidance</h3>
+            <p>Trigger a personalized welcome and let Nova narrate your focus for the day using natural speech.</p>
+        </article>
+    </div>
+</section>
 
-// Smooth transition on link clicks
-document.querySelectorAll('a[href]').forEach(link => {
-  link.addEventListener('click', e => {
-    const url = link.getAttribute('href');
-    if (!url.startsWith('#') && !url.startsWith('mailto')) {
-      e.preventDefault();
-      document.body.classList.add('fade-out');
-      setTimeout(() => {
-        window.location.href = url;
-      }, 500);
-    }
-  });
-});
-</script>
+<section class="sections-preview" id="sections">
+    <header data-aos="fade-up">
+        <h2>The Futuristic Stack, Page by Page</h2>
+        <p>Each view blends data visualization, neon gradients, and micro-interactions.</p>
+    </header>
+    <div class="preview-grid">
+        <div class="preview-card" data-aos="zoom-in" data-aos-delay="100">
+            <h3>Dashboard</h3>
+            <p>Animated metrics, hydration gauges, sleep rings, and auto-rotating motivation.</p>
+            <a href="{{ url_for('dashboard') }}" class="ghost-button">View Dashboard</a>
+        </div>
+        <div class="preview-card" data-aos="zoom-in" data-aos-delay="200">
+            <h3>Diet & Workout</h3>
+            <p>3D-flip recipe cards, workout demos, and AI-curated meal macros in glass panels.</p>
+            <a href="#" class="ghost-button" data-scroll-to="#plan-preview">Preview Plans</a>
+        </div>
+        <div class="preview-card" data-aos="zoom-in" data-aos-delay="300">
+            <h3>Progress Tracker</h3>
+            <p>Neon charts, animated forms, and glowing toast notifications to celebrate wins.</p>
+            <a href="{{ url_for('progress_page') }}" class="ghost-button">Track Progress</a>
+        </div>
+        <div class="preview-card" data-aos="zoom-in" data-aos-delay="400">
+            <h3>AI Companion</h3>
+            <p>Floating chat bubble with memory, typing animation, and voice-first inputs.</p>
+            <a href="#" class="ghost-button" data-scroll-to="#ai-companion">Meet Nova</a>
+        </div>
+    </div>
+</section>
 
-</body>
-<style>
-/* ===== Page Transition Animation ===== */
-.fade-in {
-  animation: fadeInPage 1s ease forwards;
-}
+<section class="plan-preview" id="plan-preview">
+    <div class="plan-preview-content" data-aos="fade-right">
+        <h2>Precision Plans, Generated Instantly</h2>
+        <p>Answer a few questions and receive a synchronized meal and workout program, complete with demo videos, rest guidance, and macro breakdowns.</p>
+        <ul class="plan-benefits">
+            <li><span>✓</span> Adaptive macros for body recomposition</li>
+            <li><span>✓</span> AI-curated workout demos & logistics</li>
+            <li><span>✓</span> Sticky summary sidebar for quick review</li>
+            <li><span>✓</span> Saved states and weekly insights</li>
+        </ul>
+        <a href="{{ url_for('dashboard') }}#plan-generator" class="primary-button">Generate My Plan</a>
+    </div>
+    <div class="plan-preview-visual" data-aos="fade-left">
+        <div class="plan-card">
+            <div class="plan-header">
+                <span class="plan-type">Muscle Gain</span>
+                <span class="plan-calories">2,400 kcal</span>
+            </div>
+            <div class="plan-body">
+                <p>High protein meals spaced across the day, paired with hypertrophy-focused sessions and active recovery prompts.</p>
+                <div class="plan-metrics">
+                    <div>
+                        <span>Protein</span>
+                        <strong>145g</strong>
+                    </div>
+                    <div>
+                        <span>Carbs</span>
+                        <strong>260g</strong>
+                    </div>
+                    <div>
+                        <span>Fats</span>
+                        <strong>70g</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="plan-footer">
+                <button class="ghost-button small">Watch Demo</button>
+                <button class="outline-button small">Preview Meals</button>
+            </div>
+        </div>
+    </div>
+</section>
 
-.fade-out {
-  animation: fadeOutPage 0.6s ease forwards;
-}
-
-@keyframes fadeInPage {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeOutPage {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-20px); }
-}
-</style>
-
-</html>
+<section class="testimonials" id="testimonials">
+    <header data-aos="fade-up">
+        <h2>What Athletes Are Saying</h2>
+        <p>The future-ready interface keeps them locked in and focused.</p>
+    </header>
+    <div class="testimonial-marquee" data-aos="fade-up" data-aos-delay="150">
+        <article>
+            <p>“Nova reminds me to hydrate before I need it and keeps my streak alive with just the right nudge.”</p>
+            <span>— Kayla, Marathon Runner</span>
+        </article>
+        <article>
+            <p>“The glowing dashboard makes tracking macros and sleep legit fun. I finally enjoy analyzing my data.”</p>
+            <span>— Omar, Powerlifter</span>
+        </article>
+        <article>
+            <p>“I open the app and it greets me by name with a challenge that actually fits my day. That voice greeting is clutch.”</p>
+            <span>— Priya, Product Manager</span>
+        </article>
+    </div>
+</section>
+{% endblock %}

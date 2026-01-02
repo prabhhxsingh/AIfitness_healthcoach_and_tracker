@@ -1,130 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Fitness Dashboard</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-</head>
-<body class="dashboard-page fade-in">
+{% extends "base.html" %}
 
-  <header class="navbar">
-    <h1 class="logo">AI <span>Fitness</span> Coach</h1>
-    <nav>
-      <a href="{{ url_for('dashboard') }}">🏠 Back</a>
-    </nav>
-  </header>
+{% block title %}Personal Plan — AI Fitness Coach{% endblock %}
 
-  <main class="dashboard-grid">
-    <!-- === Diet Plan Card === -->
-    <section class="card diet">
-      <h2>🥗 Diet Plan</h2>
-      <ul>
-        <li><b>Total Calories:</b> {{ diet['Calories'] }} kcal</li>
-        <li><b>Protein:</b> {{ diet['Protein'] }} g</li>
-        <li><b>Carbs:</b> {{ diet['Carbs'] }} g</li>
-        <li><b>Fats:</b> {{ diet['Fats'] }} g</li>
-      </ul>
+{% block body_class %}diet-page{% endblock %}
 
-      <h3>🍽️ Suggested Meals</h3>
-      <ul>
-        {% for meal in diet['Meals'] %}
-          <li>{{ meal }}</li>
-        {% endfor %}
-      </ul>
-    </section>
+{% block content %}
+<section class="plan-layout">
+    <div class="plan-left">
+        <header class="plan-header" data-aos="fade-right">
+            <p class="eyebrow">Your AI-crafted blueprint</p>
+            <h1>Nutrition + Training, Perfectly Synced</h1>
+            <p class="subtitle">Nova balances macros, energy expenditure, and recovery windows to keep you progressing.</p>
+        </header>
 
-    <!-- === Workout Plan Card === -->
-    <section class="card workout">
-      <h2>🏋️ Workout Plan</h2>
-      <p><b>Type:</b> {{ workout['Workout Type'] }}</p>
-      <h3>Routine:</h3>
-      <ul>
-        {% for w in workout['Routine'] %}
-          <li>
-            {{ w['name'] }}  
-            <a href="https://www.youtube.com/results?search_query={{ w['name'] | urlencode }}+exercise+demo"
-               target="_blank"
-               class="demo-link">
-              🎥 Watch Demo
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-      <p><b>Rest Days:</b> {{ workout['Rest Days'] }}</p>
-    </section>
+        <div class="plan-cards">
+            <article class="glass-card diet-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-face">
+                    <div class="card-front">
+                        <header>
+                            <span class="badge">Diet Plan</span>
+                            <span class="calories">{{ diet['Calories'] }} kcal</span>
+                        </header>
+                        <div class="macro-grid">
+                            <div><span>Protein</span><strong>{{ diet['Protein'] }} g</strong></div>
+                            <div><span>Carbs</span><strong>{{ diet['Carbs'] }} g</strong></div>
+                            <div><span>Fats</span><strong>{{ diet['Fats'] }} g</strong></div>
+                        </div>
+                        <p class="intro">Tap to view the full day of glowing meals curated for you.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Meals Timeline</h3>
+                        <ul class="meal-list">
+                            {% for meal in diet['Meals'] %}
+                                <li data-aos="fade-left" data-aos-delay="{{ loop.index * 50 }}">{{ meal }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </article>
 
-    <!-- === Health Metrics Card === -->
-    <section class="card health">
-      <h2>🩺 Health Metrics</h2>
-      <ul>
-        <li><b>BMI:</b> {{ diet['BMI'] }}</li>
-        <li><b>Status:</b> {{ diet['Health Status'] }}</li>
-        <li><b>Recommended Calories:</b> {{ diet['Calories'] }} kcal/day</li>
-      </ul>
-    </section>
+            <article class="glass-card workout-card" data-aos="fade-up" data-aos-delay="150">
+                <header>
+                    <span class="badge purple">Workout Protocol</span>
+                    <span class="split-label">{{ workout['Workout Type'] }}</span>
+                </header>
+                <div class="routine-list">
+                    {% for w in workout['Routine'] %}
+                        <div class="routine-item">
+                            <div>
+                                <h3>{{ w['name'] }}</h3>
+                                {% if w.get('reps') %}
+                                    <p>{{ w['reps'] }}</p>
+                                {% endif %}
+                            </div>
+                            <a class="watch-demo" target="_blank" href="https://www.youtube.com/results?search_query={{ w['name'] | urlencode }}+exercise+demo">
+                                <span>Watch Demo</span>
+                                <span class="glow">▶</span>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+                <footer>
+                    <p><strong>Rest Days:</strong> {{ workout['Rest Days'] }}</p>
+                    <p class="tip">Rotate in active recovery: guided mobility or low-intensity cardio.</p>
+                </footer>
+            </article>
 
-    <!-- === Fitness Tips Card === -->
-    <section class="card tips">
-      <h2>💡 Fitness Tip</h2>
-      <p class="bmi-advice">{{ diet['Advice'] }}</p>
-    </section>
-  </main>
-
-  <!-- === Chat Coach Section === -->
-  <section class="chat-section fade-in">
-    <h2>💬 Ask Your AI Coach</h2>
-    <div id="chatlog" class="chatlog"></div>
-    <div class="chat-input">
-      <input type="text" id="userInput" placeholder="Ask me about fitness or diet..." />
-      <button id="sendBtn">Send</button>
+            <article class="glass-card metrics-card" data-aos="fade-up" data-aos-delay="250">
+                <header>
+                    <span class="badge cyan">Health Metrics</span>
+                </header>
+                <div class="metric-grid">
+                    <div>
+                        <span>BMI</span>
+                        <strong>{{ diet['BMI'] }}</strong>
+                    </div>
+                    <div>
+                        <span>Status</span>
+                        <strong>{{ diet['Health Status'] }}</strong>
+                    </div>
+                    <div>
+                        <span>Advice</span>
+                        <p>{{ diet['Advice'] }}</p>
+                    </div>
+                </div>
+            </article>
+        </div>
     </div>
-    <p id="typing" class="typing hidden">Coach is thinking...</p>
-  </section>
 
-  <footer class="footer">
-    <p>Powered by Gemini AI | Built by Prabh 💪</p>
-  </footer>
+    <aside class="plan-summary" data-aos="fade-left">
+        <div class="summary-card sticky">
+            <h2>Quick Summary</h2>
+            <ul>
+                <li><span>Total Calories</span><strong>{{ diet['Calories'] }} kcal</strong></li>
+                <li><span>Workout Split</span><strong>{{ workout['Workout Type'] }}</strong></li>
+                <li><span>Hydration Reminder</span><strong>2.8 L</strong></li>
+                <li><span>AI Tip</span><strong>{{ tip }}</strong></li>
+            </ul>
+            <div class="summary-actions">
+                <a href="{{ url_for('dashboard') }}" class="outline-button full-width">Back to Dashboard</a>
+                <button class="primary-button full-width" id="savePlanBtn">Save Plan</button>
+            </div>
+        </div>
 
-  <script>
-    const chatlog = document.getElementById("chatlog");
-    const typing = document.getElementById("typing");
-    const input = document.getElementById("userInput");
-    const sendBtn = document.getElementById("sendBtn");
+        <div class="example-entry" data-aos="fade-left" data-aos-delay="150">
+            <h3>Example Entry</h3>
+            <div class="example-content">
+                <div class="example-icon">🌅</div>
+                <p>AM Fuel — Overnight oats with chia & berries</p>
+            </div>
+            <div class="example-content">
+                <div class="example-icon">💪</div>
+                <p>Workout — Upper push (12-10-8 rep ladder)</p>
+            </div>
+            <div class="example-content">
+                <div class="example-icon">🌙</div>
+                <p>Recovery — Foam roll + breath work, 10 mins</p>
+            </div>
+        </div>
+    </aside>
+</section>
+{% endblock %}
 
-    function addMessage(role, text) {
-      const msg = document.createElement("div");
-      msg.classList.add("message", role);
-      msg.textContent = text;
-      chatlog.appendChild(msg);
-      chatlog.scrollTop = chatlog.scrollHeight;
-    }
-
-    async function sendMessage() {
-      const msg = input.value.trim();
-      if (!msg) return;
-      addMessage("user", `You: ${msg}`);
-      input.value = "";
-      typing.classList.remove("hidden");
-      try {
-        const res = await fetch("/chatbot", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: `message=${encodeURIComponent(msg)}`
-        });
-        const data = await res.json();
-        typing.classList.add("hidden");
-        addMessage("coach", `Coach: ${data.response}`);
-      } catch {
-        typing.classList.add("hidden");
-        addMessage("coach", "Error: unable to contact AI.");
-      }
-    }
-
-    sendBtn.onclick = sendMessage;
-    input.addEventListener("keypress", e => {
-      if (e.key === "Enter") sendMessage();
-    });
-  </script>
-</body>
-</html>
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/diet.js') }}"></script>
+{% endblock %}

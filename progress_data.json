@@ -1,0 +1,20 @@
+{
+  "2025-11-09": {
+    "meals": "oats, roti, patatoes peas ",
+    "workout_done": true,
+    "water": 4.0,
+    "sleep": 8.0
+  },
+  "2025-11-12": {
+    "meals": "1 glass milk , salad",
+    "workout_done": true,
+    "water": 1.0,
+    "sleep": 8.0
+  },
+  "2025-11-17": {
+    "meals": "oots meal ",
+    "workout_done": true,
+    "water": 5.0,
+    "sleep": 15.0
+  }
+}
