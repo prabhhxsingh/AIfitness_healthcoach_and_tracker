@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Progress Tracker | AI Fitness Coach</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .tracker-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,255,136,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      color: #00ff88;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    textarea, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-top: 8px;
+      font-size: 15px;
+      background: rgba(255,255,255,0.9);
+      color: #000;
+    }
+
+    button {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #00b09b, #96c93d);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 10px #00ff88;
+    }
+
+    .chart-container {
+      margin-top: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .sample-text {
+      font-size: 14px;
+      color: #ccc;
+      margin-top: 5px;
+      text-align: left;
+      font-style: italic;
+    }
+
+    a.back {
+      color: #00ff88;
+      text-decoration: none;
+      font-weight: bold;
+      position: absolute;
+      top: 20px;
+      left: 30px;
+    }
+
+    a.back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="{{ url_for('dashboard') }}" class="back">⬅ Back</a>
+
+  <div class="tracker-container">
+    <h2>📅 Daily Progress Tracker</h2>
+
+    <!-- Always visible form -->
+    <form action="/save_progress" method="POST">
+      <label>🍴 Meals</label>
+      <textarea name="meals" required placeholder="Example: oatmeal, eggs, chicken, salad"></textarea>
+      <p class="sample-text">💡 Tip: Add what you ate throughout the day</p>
+
+      <label>💪 Workout Done?</label>
+      <input type="checkbox" name="workout_done"> Completed my workout!
+
+      <label>💧 Water Intake (liters)</label>
+      <input type="number" step="0.1" name="water" placeholder="e.g. 2.5" required>
+
+      <label>😴 Sleep Duration (hours)</label>
+      <input type="number" step="0.1" name="sleep" placeholder="e.g. 7.5" required>
+
+      <button type="submit">Save Progress</button>
+    </form>
+
+    <div class="chart-container">
+      <h3>📊 Your 7-Day Fitness Analytics</h3>
+      <canvas id="waterChart"></canvas>
+      <canvas id="sleepChart" style="margin-top:25px;"></canvas>
+      <canvas id="workoutChart" style="margin-top:25px;"></canvas>
+    </div>
+  </div>
+
+  <script>
+    async function loadWeeklyData() {
+      try {
+        const res = await fetch("/weekly_data");
+        if (!res.ok) throw new Error("No data found");
+
+        const data = await res.json();
+        if (!data.length) return;
+
+        const dates = data.map(d => d.date.slice(5));
+        const water = data.map(d => d.water);
+        const sleep = data.map(d => d.sleep);
+        const workout = data.map(d => d.workout_done * 100);
+
+        // Water Chart
+        new Chart(document.getElementById("waterChart"), {
+          type: "bar",
+          data: {
+            labels: dates,
+            datasets: [{
+              label: "💧 Water Intake (L)",
+              data: water,
+              backgroundColor: "rgba(0,255,136,0.6)",
+              borderColor: "#00ff88",
+              borderWidth: 2
+            }]
+          },
+          options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Sleep Chart
+        new Chart(document.getElementById("sleepChart"), {
+          type: "line",
+          data: {
+            labels: dates,
+            datasets: [{
+              label: "😴 Sleep Duration (hrs)",
+              data: sleep,
+              borderColor: "#00bfff",
+              backgroundColor: "rgba(0,191,255,0.3)",
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Workout Chart
+        new Chart(document.getElementById("workoutChart"), {
+          type: "bar",
+          data: {
+            labels: dates,
+            datasets: [{
+              label: "💪 Workout Completed (%)",
+              data: workout,
+              backgroundColor: "rgba(255,215,0,0.7)",
+              borderColor: "gold",
+              borderWidth: 2
+            }]
+          },
+          options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+      } catch (err) {
+        console.warn("Charts not loaded:", err);
+      }
+    }
+
+    // load charts silently
+    loadWeeklyData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fitness Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="dashboard-page fade-in">
+
+  <header class="navbar">
+    <h1 class="logo">AI <span>Fitness</span> Coach</h1>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">🏠 Back</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- === Diet Plan Card === -->
+    <section class="card diet">
+      <h2>🥗 Diet Plan</h2>
+      <ul>
+        <li><b>Total Calories:</b> {{ diet['Calories'] }} kcal</li>
+        <li><b>Protein:</b> {{ diet['Protein'] }} g</li>
+        <li><b>Carbs:</b> {{ diet['Carbs'] }} g</li>
+        <li><b>Fats:</b> {{ diet['Fats'] }} g</li>
+      </ul>
+
+      <h3>🍽️ Suggested Meals</h3>
+      <ul>
+        {% for meal in diet['Meals'] %}
+          <li>{{ meal }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- === Workout Plan Card === -->
+    <section class="card workout">
+      <h2>🏋️ Workout Plan</h2>
+      <p><b>Type:</b> {{ workout['Workout Type'] }}</p>
+      <h3>Routine:</h3>
+      <ul>
+        {% for w in workout['Routine'] %}
+          <li>
+            {{ w['name'] }}  
+            <a href="https://www.youtube.com/results?search_query={{ w['name'] | urlencode }}+exercise+demo"
+               target="_blank"
+               class="demo-link">
+              🎥 Watch Demo
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <p><b>Rest Days:</b> {{ workout['Rest Days'] }}</p>
+    </section>
+
+    <!-- === Health Metrics Card === -->
+    <section class="card health">
+      <h2>🩺 Health Metrics</h2>
+      <ul>
+        <li><b>BMI:</b> {{ diet['BMI'] }}</li>
+        <li><b>Status:</b> {{ diet['Health Status'] }}</li>
+        <li><b>Recommended Calories:</b> {{ diet['Calories'] }} kcal/day</li>
+      </ul>
+    </section>
+
+    <!-- === Fitness Tips Card === -->
+    <section class="card tips">
+      <h2>💡 Fitness Tip</h2>
+      <p class="bmi-advice">{{ diet['Advice'] }}</p>
+    </section>
+  </main>
+
+  <!-- === Chat Coach Section === -->
+  <section class="chat-section fade-in">
+    <h2>💬 Ask Your AI Coach</h2>
+    <div id="chatlog" class="chatlog"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Ask me about fitness or diet..." />
+      <button id="sendBtn">Send</button>
+    </div>
+    <p id="typing" class="typing hidden">Coach is thinking...</p>
+  </section>
+
+  <footer class="footer">
+    <p>Powered by Gemini AI | Built by Prabh 💪</p>
+  </footer>
+
+  <script>
+    const chatlog = document.getElementById("chatlog");
+    const typing = document.getElementById("typing");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function addMessage(role, text) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", role);
+      msg.textContent = text;
+      chatlog.appendChild(msg);
+      chatlog.scrollTop = chatlog.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const msg = input.value.trim();
+      if (!msg) return;
+      addMessage("user", `You: ${msg}`);
+      input.value = "";
+      typing.classList.remove("hidden");
+      try {
+        const res = await fetch("/chatbot", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `message=${encodeURIComponent(msg)}`
+        });
+        const data = await res.json();
+        typing.classList.add("hidden");
+        addMessage("coach", `Coach: ${data.response}`);
+      } catch {
+        typing.classList.add("hidden");
+        addMessage("coach", "Error: unable to contact AI.");
+      }
+    }
+
+    sendBtn.onclick = sendMessage;
+    input.addEventListener("keypress", e => {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>

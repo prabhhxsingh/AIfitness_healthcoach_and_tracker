@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fitness Coach</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+  <!-- Neon Animated Background -->
+  <div class="neon-bg">
+    <div class="neon-circle circle1"></div>
+    <div class="neon-circle circle2"></div>
+    <div class="neon-circle circle3"></div>
+  </div>
+
+  <header class="navbar">
+    <h1 class="logo">AI <span>Fitness</span> Coach</h1>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-accent">Get Started</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-animations">
+      <!-- Floating Dumbbell -->
+      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png" alt="Dumbbell" class="dumbbell">
+      
+      <!-- Heartbeat Line -->
+      <svg class="heartbeat" viewBox="0 0 500 100" preserveAspectRatio="none">
+        <polyline 
+          fill="none" 
+          stroke="#22d3ee" 
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          points="0,50 100,50 120,30 140,70 160,50 240,50 260,30 280,80 300,40 320,50 400,50 420,30 440,70 460,50 500,50">
+          <animate 
+            attributeName="stroke-dasharray" 
+            from="0, 1000" 
+            to="1000, 0" 
+            dur="2s" 
+            repeatCount="indefinite" />
+        </polyline>
+      </svg>
+    </div>
+
+    <div class="hero-text">
+      <h2>Train Smarter, Eat Better, Grow Stronger 💪</h2>
+      <p>Your personalized <b>AI-powered fitness journey</b> starts here.</p>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-glow">Start Your Journey</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Prabh | Powered by Gemini AI</p>
+  </footer>
+  <script>
+document.body.classList.add('fade-in');
+
+// Smooth transition on link clicks
+document.querySelectorAll('a[href]').forEach(link => {
+  link.addEventListener('click', e => {
+    const url = link.getAttribute('href');
+    if (!url.startsWith('#') && !url.startsWith('mailto')) {
+      e.preventDefault();
+      document.body.classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = url;
+      }, 500);
+    }
+  });
+});
+</script>
+
+</body>
+<style>
+/* ===== Page Transition Animation ===== */
+.fade-in {
+  animation: fadeInPage 1s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOutPage 0.6s ease forwards;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOutPage {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-20px); }
+}
+</style>
+
+</html>
